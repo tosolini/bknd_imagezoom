@@ -1,0 +1,74 @@
+<odoo>
+    <record id="res_config_settings_view_form_bknd_imagezoom" model="ir.ui.view">
+        <field name="name">res.config.settings.bknd.imagezoom</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']//widget[@name='res_config_dev_tool']" position="before">
+                <block title="Backend Image Zoom" name="bknd_imagezoom_block">
+                    <setting help="Enable image zoom for backend Form and Kanban views.">
+                        <field name="imagezoom_enabled"/>
+                    </setting>
+
+                    <setting help="Set the zoom level used when the overlay opens." invisible="not imagezoom_enabled">
+                        <label for="imagezoom_default_zoom" string="Initial Zoom Level"/>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <field name="imagezoom_default_zoom" class="col-lg-2"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting help="Set the maximum zoom level allowed by the wheel or toolbar buttons." invisible="not imagezoom_enabled">
+                        <label for="imagezoom_max_zoom" string="Maximum Zoom Level"/>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <field name="imagezoom_max_zoom" class="col-lg-2"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting help="Set the amount applied at each zoom step." invisible="not imagezoom_enabled">
+                        <label for="imagezoom_zoom_step" string="Zoom Step"/>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <field name="imagezoom_zoom_step" class="col-lg-2"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting help="Allow dragging the image while it is zoomed in." invisible="not imagezoom_enabled">
+                        <field name="imagezoom_enable_pan"/>
+                    </setting>
+
+                    <setting help="Choose which view types should enable image zoom." invisible="not imagezoom_enabled">
+                        <span class="o_form_label">Enabled Views</span>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <div class="col-lg-12">
+                                    <field name="imagezoom_enable_form" class="oe_inline mr-2"/>
+                                    <span class="mr-4">Form</span>
+                                    <field name="imagezoom_enable_kanban" class="oe_inline mr-2"/>
+                                    <span>Kanban</span>
+                                </div>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <setting help="Restrict image zoom to selected models. Leave empty to apply it everywhere." invisible="not imagezoom_enabled">
+                        <label for="imagezoom_allowed_model_ids" string="Allowed Models"/>
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <field name="imagezoom_allowed_model_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True}"
+                                       domain="[('model', '!=', False)]"
+                                       placeholder="Start typing to search a model, for example Product Template or product.template"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

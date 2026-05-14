@@ -1,0 +1,41 @@
+<odoo noupdate="1">
+    <record id="ir_config_parameter_bknd_imagezoom_enabled" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.enabled</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_default_zoom" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.default_zoom</field>
+        <field name="value">2.0</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_max_zoom" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.max_zoom</field>
+        <field name="value">5.0</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_zoom_step" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.zoom_step</field>
+        <field name="value">0.25</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_enable_pan" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.enable_pan</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_enable_form" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.enable_form</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_enable_kanban" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.enable_kanban</field>
+        <field name="value">True</field>
+    </record>
+
+    <record id="ir_config_parameter_bknd_imagezoom_allowed_models" model="ir.config_parameter">
+        <field name="key">bknd_imagezoom.allowed_models</field>
+        <field name="value"></field>
+    </record>
+</odoo>

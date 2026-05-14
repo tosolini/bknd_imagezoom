@@ -1,0 +1,165 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* bknd_imagezoom
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-14 12:00:00+0000\n"
+"PO-Revision-Date: 2026-05-14 12:00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_enabled
+msgid "Enable Backend Image Zoom"
+msgstr "Abilita zoom immagini backend"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_default_zoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Initial Zoom Level"
+msgstr "Zoom iniziale"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_max_zoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Maximum Zoom Level"
+msgstr "Zoom massimo"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_zoom_step
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Zoom Step"
+msgstr "Incremento zoom"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_enable_pan
+msgid "Enable Image Dragging"
+msgstr "Abilita trascinamento immagine"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_enable_form
+msgid "Enable in Form"
+msgstr "Abilita in Form"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_enable_kanban
+msgid "Enable in Kanban"
+msgstr "Abilita in Kanban"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,field_description:bknd_imagezoom.field_res_config_settings__imagezoom_allowed_model_ids
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Allowed Models"
+msgstr "Modelli abilitati"
+
+#. module: bknd_imagezoom
+#: model:ir.model.fields,help:bknd_imagezoom.field_res_config_settings__imagezoom_allowed_model_ids
+msgid "Select the models where image zoom should be active. Leave empty to apply it to all models."
+msgstr "Seleziona i modelli sui quali attivare lo zoom. Lascia vuoto per applicarlo a tutti i modelli."
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/models/res_config_settings.py:0
+#, python-format
+msgid "The initial zoom level must be greater than or equal to 1.0."
+msgstr "Lo zoom iniziale deve essere maggiore o uguale a 1.0."
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/models/res_config_settings.py:0
+#, python-format
+msgid "The maximum zoom level must be greater than or equal to the initial zoom level."
+msgstr "Lo zoom massimo deve essere maggiore o uguale allo zoom iniziale."
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/models/res_config_settings.py:0
+#, python-format
+msgid "The zoom step must be greater than 0."
+msgstr "L'incremento zoom deve essere maggiore di 0."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Enable image zoom for backend Form and Kanban views."
+msgstr "Abilita lo zoom sulle immagini del backend per le viste Form e Kanban."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Set the zoom level used when the overlay opens."
+msgstr "Imposta il livello di zoom iniziale all'apertura dell'overlay."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Set the maximum zoom level allowed by the wheel or toolbar buttons."
+msgstr "Imposta il livello massimo raggiungibile con la rotella o i pulsanti."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Set the amount applied at each zoom step."
+msgstr "Definisce di quanto varia lo zoom a ogni step."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Allow dragging the image while it is zoomed in."
+msgstr "Permette il trascinamento dell'immagine quando e zoommata."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Choose which view types should enable image zoom."
+msgstr "Scegli in quali viste attivare lo zoom."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Enabled Views"
+msgstr "Viste abilitate"
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Restrict image zoom to selected models. Leave empty to apply it everywhere."
+msgstr "Limita lo zoom ai modelli selezionati. Lascia vuoto per applicarlo a tutti i modelli."
+
+#. module: bknd_imagezoom
+#: model:ir.ui.view,arch_db:bknd_imagezoom.res_config_settings_view_form_bknd_imagezoom
+msgid "Start typing to search a model, for example Product Template or product.template"
+msgstr "Digita per cercare un modello, ad esempio Product Template o product.template"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Backend image zoom"
+msgstr "Zoom immagine backend"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Zoom in"
+msgstr "Aumenta zoom"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Zoom out"
+msgstr "Riduci zoom"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Reset zoom"
+msgstr "Reset zoom"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Close"
+msgstr "Chiudi"
+
+#. module: bknd_imagezoom
+#: code:addons/bknd_imagezoom/static/src/js/image_zoom.js:0
+#, javascript-format
+msgid "Enlarged image"
+msgstr "Immagine ingrandita"

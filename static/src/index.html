@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Image Zoom</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #243447;
+            background: #f4f6f8;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f4c81 0%, #2c74a6 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 56px 32px;
+            box-shadow: 0 18px 48px rgba(15, 76, 129, 0.2);
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 2.6rem;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 760px;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .section {
+            margin-top: 24px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 26px rgba(36, 52, 71, 0.08);
+        }
+
+        .section h2 {
+            margin: 0 0 18px;
+            font-size: 1.7rem;
+            color: #0f4c81;
+            border-bottom: 3px solid #f59f00;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            margin: 0 0 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-left: 4px solid #f59f00;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            color: #0f4c81;
+            font-size: 1.05rem;
+        }
+
+        .list,
+        .steps {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .list li,
+        .steps li {
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 14px 16px;
+            border: 1px solid #dde5eb;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: #0f4c81;
+            margin-bottom: 4px;
+        }
+
+        .support {
+            background: #eef6fb;
+            border-left: 4px solid #2c74a6;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding: 16px;
+            }
+
+            .hero,
+            .section {
+                padding: 24px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>Backend Image Zoom</h1>
+            <p>Interactive image zoom for Odoo backend workflows, designed for teams that need to inspect product images, placeholders, operational snapshots, and other image fields directly inside Form and Kanban views.</p>
+        </section>
+
+        <section class="section">
+            <h2>Why This Module</h2>
+            <p>Standard backend image widgets are often too small for operational review. Backend Image Zoom adds a dedicated overlay so users can inspect details without downloading files or opening external tools.</p>
+            <p>The module is intentionally lightweight: it does not change business data, it only enhances the backend image experience with configurable behavior and selective activation.</p>
+        </section>
+
+        <section class="section">
+            <h2>Features</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Zoom Overlay</h3>
+                    <p>Click any supported backend image to open a focused overlay with clear controls.</p>
+                </div>
+                <div class="card">
+                    <h3>Form and Kanban</h3>
+                    <p>Enable the feature independently for Form views and Kanban views.</p>
+                </div>
+                <div class="card">
+                    <h3>Interactive Controls</h3>
+                    <p>Use plus, minus, reset, close, and mouse wheel zoom for fast inspection.</p>
+                </div>
+                <div class="card">
+                    <h3>Optional Pan</h3>
+                    <p>Drag the image when zoomed in to inspect specific areas more precisely.</p>
+                </div>
+                <div class="card">
+                    <h3>Model Filtering</h3>
+                    <p>Restrict the feature to specific models using searchable tags in settings.</p>
+                </div>
+                <div class="card">
+                    <h3>Admin Friendly</h3>
+                    <p>All settings are managed from General Settings with no technical edits required.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Configuration Options</h2>
+            <ul class="list">
+                <li><strong>Enable Backend Image Zoom</strong>: global on or off switch.</li>
+                <li><strong>Initial Zoom Level</strong>: starting zoom when the overlay opens.</li>
+                <li><strong>Maximum Zoom Level</strong>: upper zoom limit allowed in the overlay.</li>
+                <li><strong>Zoom Step</strong>: increment used by buttons and mouse wheel.</li>
+                <li><strong>Enable Image Dragging</strong>: enables pan behavior for zoomed images.</li>
+                <li><strong>Enable in Form</strong>: activates the feature in Form views.</li>
+                <li><strong>Enable in Kanban</strong>: activates the feature in Kanban views.</li>
+                <li><strong>Allowed Models</strong>: optional whitelist of models; leave empty to apply globally.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Installation Steps</h2>
+            <ol class="steps">
+                <li>Copy the `bknd_imagezoom` folder into an Odoo addons path available to the target environment.</li>
+                <li>Restart Odoo or refresh the apps list in the development environment.</li>
+                <li>Open the Apps menu and search for <strong>Backend Image Zoom</strong>.</li>
+                <li>Install the module.</li>
+                <li>Open <strong>Settings &gt; General Settings</strong> and configure the module according to the expected workflow.</li>
+                <li>Validate the feature on a Form or Kanban view containing image fields.</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2>Internal App Store Checklist</h2>
+            <div class="meta">
+                <div class="meta-item">
+                    <strong>Module Name</strong>
+                    Backend Image Zoom
+                </div>
+                <div class="meta-item">
+                    <strong>Target Version</strong>
+                    Odoo 18 Community Edition
+                </div>
+                <div class="meta-item">
+                    <strong>Category</strong>
+                    Web
+                </div>
+                <div class="meta-item">
+                    <strong>Dependencies</strong>
+                    base, web
+                </div>
+                <div class="meta-item">
+                    <strong>License</strong>
+                    LGPL-3
+                </div>
+                <div class="meta-item">
+                    <strong>Audience</strong>
+                    Backend users working with image fields
+                </div>
+                <div class="meta-item">
+                    <strong>Configuration Needed</strong>
+                    Yes, from General Settings
+                </div>
+                <div class="meta-item">
+                    <strong>Safe for Existing Flows</strong>
+                    Yes, it enhances UI only
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Support</h2>
+            <div class="support">
+                <p>If the module is published in an internal Odoo app store, include a short release note, target Odoo version, and a short test checklist for Form and Kanban views.</p>
+                <p>For support requests, provide the Odoo version, module version, affected model, affected view type, and a short reproduction scenario.</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

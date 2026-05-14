@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Practical Controls</title>
+  <desc id="desc">Illustration of zoom, reset, close, and wheel-based controls.</desc>
+  <rect width="640" height="360" rx="24" fill="#eef4f8"/>
+  <rect x="60" y="58" width="520" height="244" rx="20" fill="#ffffff" stroke="#d7e2ea"/>
+  <rect x="88" y="86" width="464" height="48" rx="14" fill="#0f4c81"/>
+  <rect x="114" y="98" width="46" height="24" rx="8" fill="#f59f00"/>
+  <rect x="174" y="98" width="46" height="24" rx="8" fill="#dce7ee"/>
+  <rect x="234" y="98" width="82" height="24" rx="8" fill="#dce7ee"/>
+  <rect x="446" y="98" width="82" height="24" rx="8" fill="#ca5b5b"/>
+  <circle cx="192" cy="232" r="58" fill="#bfd7e7"/>
+  <circle cx="192" cy="232" r="28" fill="#f59f00" opacity="0.45"/>
+  <circle cx="432" cy="212" r="38" fill="#edf5fb" stroke="#2f7ab8" stroke-width="8"/>
+  <line x1="432" y1="186" x2="432" y2="238" stroke="#2f7ab8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="406" y1="212" x2="458" y2="212" stroke="#2f7ab8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M402 268 C426 244 456 244 480 268" fill="none" stroke="#5f6e7a" stroke-width="8" stroke-linecap="round"/>
+  <text x="320" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0f4c81">Practical Controls</text>
+</svg>

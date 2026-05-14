@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Model Restriction</title>
+  <desc id="desc">Illustration of filtering the feature by selected backend models.</desc>
+  <rect width="640" height="360" rx="24" fill="#eef4f8"/>
+  <rect x="74" y="54" width="492" height="252" rx="20" fill="#ffffff" stroke="#d7e2ea"/>
+  <text x="106" y="100" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#0f4c81">Allowed Models</text>
+  <rect x="106" y="126" width="174" height="38" rx="19" fill="#edf5fb" stroke="#bcd0de"/>
+  <rect x="292" y="126" width="174" height="38" rx="19" fill="#edf5fb" stroke="#bcd0de"/>
+  <rect x="106" y="178" width="148" height="38" rx="19" fill="#edf5fb" stroke="#bcd0de"/>
+  <text x="137" y="151" font-family="Arial, sans-serif" font-size="16" fill="#243447">product.template</text>
+  <text x="332" y="151" font-family="Arial, sans-serif" font-size="16" fill="#243447">product.product</text>
+  <text x="146" y="203" font-family="Arial, sans-serif" font-size="16" fill="#243447">fleet.vehicle</text>
+  <rect x="412" y="194" width="110" height="72" rx="16" fill="#0f4c81"/>
+  <path d="M466 214 l18 0 l0 14 l14 0 l0 16 l-14 0 l0 14 l-18 0 l0 -14 l-14 0 l0 -16 l14 0 z" fill="#ffffff"/>
+  <text x="320" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0f4c81">Model Restriction</text>
+</svg>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backend Image Zoom</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fb;
+            color: #233142;
+            line-height: 1.6;
+        }
+
+        .page {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f4c81 0%, #2f7ab8 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 56px 36px;
+            box-shadow: 0 18px 52px rgba(15, 76, 129, 0.20);
+        }
+
+        .hero h1 {
+            margin: 0 0 12px;
+            font-size: 2.7rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            margin: 0;
+            max-width: 760px;
+            font-size: 1.08rem;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .section {
+            margin-top: 24px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(35, 49, 66, 0.08);
+        }
+
+        .section h2 {
+            margin: 0 0 18px;
+            color: #0f4c81;
+            font-size: 1.75rem;
+            border-bottom: 3px solid #f59f00;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            margin: 0 0 14px;
+        }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .shot {
+            background: #f8fafc;
+            border: 1px solid #d9e3ec;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .shot img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #fff;
+        }
+
+        .shot strong {
+            display: block;
+            padding: 14px 16px 6px;
+            color: #0f4c81;
+        }
+
+        .shot span {
+            display: block;
+            padding: 0 16px 16px;
+            color: #51606f;
+            font-size: 0.95rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-left: 4px solid #f59f00;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0 0 12px;
+            border-radius: 10px;
+            border: 1px solid #d9e3ec;
+            background: #ffffff;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            color: #0f4c81;
+            font-size: 1.05rem;
+        }
+
+        .list,
+        .steps {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .list li,
+        .steps li {
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .meta-item {
+            background: #f8fafc;
+            border: 1px solid #d9e3ec;
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .meta-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f4c81;
+        }
+
+        .support {
+            background: #edf5fb;
+            border-left: 4px solid #2f7ab8;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .page {
+                padding: 16px;
+            }
+
+            .hero,
+            .section {
+                padding: 24px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <section class="hero">
+            <h1>Backend Image Zoom</h1>
+            <p>Interactive image zoom for Odoo backend workflows, designed for teams that need to inspect product images, placeholders, QR-related visuals, and operational snapshots directly inside Form and Kanban views.</p>
+        </section>
+
+        <section class="section">
+            <h2>Why This Module</h2>
+            <p>Odoo backend image widgets are often too small for detailed visual review. This module adds a focused overlay that lets users inspect images without downloading files or leaving the current workflow.</p>
+            <p>It remains lightweight and safe for existing business flows because it only enhances the interface around image fields and does not modify business data.</p>
+            <div class="shots">
+                <div class="shot">
+                    <img src="overview.svg" alt="Overview illustration for Backend Image Zoom" />
+                    <strong>Overlay Preview</strong>
+                    <span>Illustrative preview of the zoom overlay with toolbar controls and enlarged image area.</span>
+                </div>
+                <div class="shot">
+                    <img src="settings.svg" alt="Settings illustration for Backend Image Zoom" />
+                    <strong>Settings Preview</strong>
+                    <span>Illustrative preview of the configuration section with zoom parameters, view toggles, and model filtering.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Features</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="interactive_overlay.svg" alt="Interactive overlay feature preview" />
+                    <h3>Interactive Overlay</h3>
+                    <p>Click any supported image and open a clear zoom dialog with direct controls.</p>
+                </div>
+                <div class="card">
+                    <img src="form_kanban_support.svg" alt="Form and Kanban support feature preview" />
+                    <h3>Form and Kanban Support</h3>
+                    <p>Enable the module independently in Form and Kanban views.</p>
+                </div>
+                <div class="card">
+                    <img src="practical_controls.svg" alt="Practical controls feature preview" />
+                    <h3>Practical Controls</h3>
+                    <p>Zoom in, zoom out, reset, close, and mouse wheel support for fast inspection.</p>
+                </div>
+                <div class="card">
+                    <img src="optional_pan.svg" alt="Optional pan feature preview" />
+                    <h3>Optional Pan</h3>
+                    <p>Allow drag and pan when working on zoomed images.</p>
+                </div>
+                <div class="card">
+                    <img src="model_restriction.svg" alt="Model restriction feature preview" />
+                    <h3>Model Restriction</h3>
+                    <p>Limit activation to selected models using searchable tags in settings.</p>
+                </div>
+                <div class="card">
+                    <img src="admin_friendly.svg" alt="Admin friendly feature preview" />
+                    <h3>Admin Friendly</h3>
+                    <p>Configure everything from General Settings with no code changes required.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Configuration Options</h2>
+            <ul class="list">
+                <li><strong>Enable Backend Image Zoom</strong>: global on or off switch.</li>
+                <li><strong>Initial Zoom Level</strong>: zoom applied when the overlay opens.</li>
+                <li><strong>Maximum Zoom Level</strong>: upper zoom limit allowed in the overlay.</li>
+                <li><strong>Zoom Step</strong>: increment used by buttons and mouse wheel.</li>
+                <li><strong>Enable Image Dragging</strong>: enables pan behavior for zoomed images.</li>
+                <li><strong>Enable in Form</strong>: activates zoom in Form views.</li>
+                <li><strong>Enable in Kanban</strong>: activates zoom in Kanban views.</li>
+                <li><strong>Allowed Models</strong>: optional whitelist of models; leave empty to apply globally.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Installation Steps</h2>
+            <ol class="steps">
+                <li>Copy the <strong>bknd_imagezoom</strong> folder into an Odoo addons path.</li>
+                <li>Restart Odoo or refresh the Apps list in development mode.</li>
+                <li>Search for <strong>Backend Image Zoom</strong> in the Apps menu.</li>
+                <li>Install the module.</li>
+                <li>Open <strong>Settings &gt; General Settings</strong> and configure the feature.</li>
+                <li>Validate the behavior in a Form or Kanban view containing image fields.</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2>Internal App Store Checklist</h2>
+            <div class="meta">
+                <div class="meta-item"><strong>Module Name</strong>Backend Image Zoom</div>
+                <div class="meta-item"><strong>Version</strong>18.0.1.0.0</div>
+                <div class="meta-item"><strong>Category</strong>Web</div>
+                <div class="meta-item"><strong>License</strong>LGPL-3</div>
+                <div class="meta-item"><strong>Dependencies</strong>base, web</div>
+                <div class="meta-item"><strong>Target Audience</strong>Backend users working with image fields</div>
+                <div class="meta-item"><strong>Configuration Needed</strong>Yes</div>
+                <div class="meta-item"><strong>Safe for Existing Flows</strong>Yes</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Support</h2>
+            <div class="support">
+                <p>When publishing internally, include a short release note and a test checklist for both Form and Kanban scenarios.</p>
+                <p>For support requests, provide the Odoo version, module version, affected model, affected view type, and a short reproduction path.</p>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
