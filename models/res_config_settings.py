@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -49,11 +49,11 @@ class ResConfigSettings(models.TransientModel):
     def _check_imagezoom_values(self):
         for rec in self:
             if rec.imagezoom_default_zoom < 1.0:
-                raise ValidationError('The initial zoom level must be greater than or equal to 1.0.')
+                raise ValidationError(_('The initial zoom level must be greater than or equal to 1.0.'))
             if rec.imagezoom_max_zoom < rec.imagezoom_default_zoom:
-                raise ValidationError('The maximum zoom level must be greater than or equal to the initial zoom level.')
+                raise ValidationError(_('The maximum zoom level must be greater than or equal to the initial zoom level.'))
             if rec.imagezoom_zoom_step <= 0.0:
-                raise ValidationError('The zoom step must be greater than 0.')
+                raise ValidationError(_('The zoom step must be greater than 0.'))
 
     def _get_allowed_model_names(self):
         return self.imagezoom_allowed_model_ids.mapped('model')

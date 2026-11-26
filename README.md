@@ -1,6 +1,6 @@
 # Backend Image Zoom
 
-Backend Image Zoom is an Odoo 18 Community Edition module that adds an interactive zoom overlay for backend images in Form and Kanban views.
+Backend Image Zoom is an Odoo 19 Community Edition module that adds an interactive zoom overlay for backend images in Form and Kanban views.
 
 ## Overview
 

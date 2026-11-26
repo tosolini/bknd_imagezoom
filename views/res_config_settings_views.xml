@@ -2,7 +2,7 @@
     <record id="res_config_settings_view_form_bknd_imagezoom" model="ir.ui.view">
         <field name="name">res.config.settings.bknd.imagezoom</field>
         <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//app[@name='general_settings']//widget[@name='res_config_dev_tool']" position="before">
                 <block title="Backend Image Zoom" name="bknd_imagezoom_block">
@@ -46,9 +46,9 @@
                         <div class="content-group">
                             <div class="row mt16">
                                 <div class="col-lg-12">
-                                    <field name="imagezoom_enable_form" class="oe_inline mr-2"/>
-                                    <span class="mr-4">Form</span>
-                                    <field name="imagezoom_enable_kanban" class="oe_inline mr-2"/>
+                                    <field name="imagezoom_enable_form" class="oe_inline me-2"/>
+                                    <span class="me-4">Form</span>
+                                    <field name="imagezoom_enable_kanban" class="oe_inline me-2"/>
                                     <span>Kanban</span>
                                 </div>
                             </div>

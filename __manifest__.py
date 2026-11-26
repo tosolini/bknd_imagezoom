@@ -7,7 +7,7 @@
 Backend Image Zoom
 ==================
 
-Add an interactive zoom overlay to backend image fields in Odoo 18.
+Add an interactive zoom overlay to backend image fields in Odoo 19.
 
 Main features:
 - zoom overlay for backend images
@@ -29,7 +29,7 @@ Main features:
         'static/description/model_restriction.svg',
         'static/description/admin_friendly.svg',
     ],
-    'depends': ['base', 'web'],
+    'depends': ['base', 'base_setup', 'web'],
     'data': [
         'data/ir_config_parameter_data.xml',
         'views/res_config_settings_views.xml',

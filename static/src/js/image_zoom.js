@@ -1,6 +1,12 @@
 /** @odoo-module */
 
+import { onMounted } from "@odoo/owl";
+import { router } from "@web/core/browser/router";
 import { _t } from "@web/core/l10n/translation";
+import { rpc } from "@web/core/network/rpc";
+import { patch } from "@web/core/utils/patch";
+import { FormController } from "@web/views/form/form_controller";
+import { KanbanController } from "@web/views/kanban/kanban_controller";
 
 const CONFIG_ROUTE = "/bknd_imagezoom/config";
 const IMAGE_SELECTOR = [
@@ -49,21 +55,7 @@ const TEXT = {
 
 async function loadConfig() {
     try {
-        const response = await fetch(CONFIG_ROUTE, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            credentials: "same-origin",
-            body: JSON.stringify({
-                jsonrpc: "2.0",
-                method: "call",
-                params: {},
-                id: Date.now(),
-            }),
-        });
-        const payload = await response.json();
-        const config = payload && payload.result ? payload.result : {};
+        const config = (await rpc(CONFIG_ROUTE, {})) || {};
 
         state.enabled = config.enabled !== false;
         state.defaultZoom = Math.max(1, Number(config.default_zoom || 2));
@@ -114,13 +106,42 @@ function parseAllowedModels(value) {
         .filter((item, index, self) => self.indexOf(item) === index);
 }
 
+function patchControllerModelAttr(Controller) {
+    patch(Controller.prototype, {
+        setup() {
+            super.setup(...arguments);
+            onMounted(() => {
+                if (this.rootRef?.el && this.props?.resModel) {
+                    this.rootRef.el.dataset.resModel = this.props.resModel;
+                }
+            });
+        },
+    });
+}
+
+patchControllerModelAttr(FormController);
+patchControllerModelAttr(KanbanController);
+
+function getModelFromImageSrc(image) {
+    const src = image.getAttribute("src") || image.src || "";
+    const pathMatch = src.match(/\/web\/image\/([^/?#]+)/);
+    if (pathMatch && !/^\d+$/.test(pathMatch[1]) && pathMatch[1].includes(".")) {
+        return decodeURIComponent(pathMatch[1]);
+    }
+    const queryMatch = src.match(/[?&]model=([^&#]+)/);
+    if (queryMatch) {
+        return decodeURIComponent(queryMatch[1]);
+    }
+    return "";
+}
+
 function getCurrentModelName(image) {
     const containerSelectors = [
+        "[data-res-model]",
+        "[data-model]",
         ".o_form_view",
         ".o_kanban_view",
         ".o_view_controller",
-        "[data-model]",
-        "[data-res-model]",
     ];
 
     for (const selector of containerSelectors) {
@@ -128,10 +149,20 @@ function getCurrentModelName(image) {
         if (!container) {
             continue;
         }
-        const modelName = container.dataset.model || container.dataset.resModel || container.getAttribute("data-model") || container.getAttribute("data-res-model");
+        const modelName = container.dataset.resModel || container.dataset.model || container.getAttribute("data-res-model") || container.getAttribute("data-model");
         if (modelName) {
             return modelName;
         }
+    }
+
+    const srcModel = getModelFromImageSrc(image);
+    if (srcModel) {
+        return srcModel;
+    }
+
+    const routerModel = router.current?.model || router.current?.actionStack?.at(-1)?.model;
+    if (routerModel) {
+        return routerModel;
     }
 
     const hashModel = getHashParam("model") || getHashParam("active_model") || getHashParam("res_model");
@@ -149,9 +180,9 @@ function getCurrentViewType(image) {
     if (image.closest(".o_kanban_view")) {
         return "kanban";
     }
-    const hashViewType = getHashParam("view_type");
-    if (hashViewType === "form" || hashViewType === "kanban") {
-        return hashViewType;
+    const routeViewType = router.current?.view_type || getHashParam("view_type");
+    if (routeViewType === "form" || routeViewType === "kanban") {
+        return routeViewType;
     }
     return "";
 }

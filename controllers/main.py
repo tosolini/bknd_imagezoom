@@ -7,7 +7,7 @@ from odoo.http import request
 
 class BackendImageZoomController(http.Controller):
 
-    @http.route('/bknd_imagezoom/config', type='json', auth='user', methods=['POST'], csrf=False)
+    @http.route('/bknd_imagezoom/config', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
     def get_image_zoom_config(self):
         params = request.env['ir.config_parameter'].sudo()
 
